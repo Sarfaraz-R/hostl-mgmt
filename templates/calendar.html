@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="panel">{% for date,title,kind in items %}{% ifchanged date.month %}<h2>{{ date|date:"F Y" }}</h2>{% endifchanged %}<div class="line tools"><strong>{{ date|date:"D d" }}</strong><span class="tag">{{ kind }}</span>{{ title }}</div>{% empty %}Nothing scheduled.{% endfor %}</section>{% endblock %}

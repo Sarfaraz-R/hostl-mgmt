@@ -1,0 +1,149 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ page_title|default:"Smart Campus" }}{% endblock %} · Smart Campus</title>
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+  <script src="{% static 'lucide.min.js' %}" defer></script>
+  <script src="{% static 'app.js' %}" defer></script>
+</head>
+<body>
+{% if user.is_authenticated %}
+<aside aria-label="Primary navigation">
+  <a class="brand" href="{% url 'home' %}" title="Smart Campus">
+    <b><i data-lucide="graduation-cap"></i></b><span>Smart Campus</span>
+  </a>
+  <nav>
+    {% if user.role == 'Admin' or user.is_superuser %}
+    <a class="nav-root {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}" title="Dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+    <details open><summary>Overview</summary>
+      <a href="{% url 'analytics' %}" title="Analytics"><i data-lucide="chart-no-axes-combined"></i><span>Analytics</span></a>
+      <a href="{% url 'module_list' 'events' %}" title="Calendar"><i data-lucide="calendar-days"></i><span>Calendar</span></a>
+    </details>
+    <details open><summary>People</summary>
+      <a href="{% url 'module_list' 'students' %}" title="Students"><i data-lucide="graduation-cap"></i><span>Students</span></a>
+      <a href="{% url 'module_list' 'faculty' %}" title="Faculty"><i data-lucide="users"></i><span>Faculty</span></a>
+      <a href="{% url 'module_list' 'librarians' %}" title="Librarians"><i data-lucide="book-user"></i><span>Librarians</span></a>
+      <a href="{% url 'module_list' 'departments' %}" title="Departments"><i data-lucide="building-2"></i><span>Departments</span></a>
+    </details>
+    <details open><summary>Academics</summary>
+      <a href="{% url 'module_list' 'courses' %}" title="Courses"><i data-lucide="layers"></i><span>Courses</span></a>
+      <a href="{% url 'module_list' 'years' %}" title="Academic years"><i data-lucide="calendar-range"></i><span>Academic years</span></a>
+      <a href="{% url 'module_list' 'semesters' %}" title="Semesters"><i data-lucide="list"></i><span>Semesters</span></a>
+      <a href="{% url 'module_list' 'sections' %}" title="Sections"><i data-lucide="group"></i><span>Sections</span></a>
+      <a href="{% url 'module_list' 'subjects' %}" title="Subjects"><i data-lucide="book-open"></i><span>Subjects</span></a>
+      <a href="{% url 'module_list' 'rooms' %}" title="Classrooms"><i data-lucide="door-open"></i><span>Classrooms</span></a>
+      <a href="{% url 'module_list' 'timetable' %}" title="Timetable"><i data-lucide="calendar-days"></i><span>Timetable</span></a>
+    </details>
+    <details open><summary>Learning</summary>
+      <a href="{% url 'mark_attendance' %}" title="Attendance"><i data-lucide="clipboard-check"></i><span>Attendance</span></a>
+      <a href="{% url 'module_list' 'assignments' %}" title="Assignments"><i data-lucide="notebook"></i><span>Assignments</span></a>
+      <a href="{% url 'module_list' 'submissions' %}" title="Submissions"><i data-lucide="file-check"></i><span>Submissions</span></a>
+      <a href="{% url 'module_list' 'materials' %}" title="Study materials"><i data-lucide="folder"></i><span>Study materials</span></a>
+      <a href="{% url 'module_list' 'exams' %}" title="Examinations"><i data-lucide="calendar-check"></i><span>Examinations</span></a>
+      <a href="{% url 'module_list' 'marks' %}" title="Results"><i data-lucide="award"></i><span>Results</span></a>
+    </details>
+    <details open><summary>Library</summary>
+      <a href="{% url 'module_list' 'books' %}" title="Book catalog"><i data-lucide="book-marked"></i><span>Book catalog</span></a>
+      <a href="{% url 'module_list' 'categories' %}" title="Categories"><i data-lucide="tags"></i><span>Categories</span></a>
+      <a href="{% url 'module_list' 'requests' %}" title="Book requests"><i data-lucide="inbox"></i><span>Book requests</span></a>
+      <a href="{% url 'module_list' 'issues' %}" title="Borrowing history"><i data-lucide="library"></i><span>Borrowing history</span></a>
+      <a href="{% url 'module_list' 'returns' %}" title="Returns"><i data-lucide="undo-2"></i><span>Returns</span></a>
+    </details>
+    <details open><summary>Finance</summary>
+      <a href="{% url 'module_list' 'fees' %}" title="Fees and fines"><i data-lucide="wallet"></i><span>Fees and fines</span></a>
+      <a href="{% url 'module_list' 'payments' %}" title="Payments"><i data-lucide="receipt"></i><span>Payments</span></a>
+    </details>
+    <details open><summary>Campus</summary>
+      <a href="{% url 'module_list' 'notices' %}" title="Notice board"><i data-lucide="megaphone"></i><span>Notice board</span></a>
+      <a href="{% url 'module_list' 'leave' %}" title="Leave requests"><i data-lucide="calendar-off"></i><span>Leave requests</span></a>
+      <a href="{% url 'module_list' 'events' %}" title="Events"><i data-lucide="calendar"></i><span>Events</span></a>
+    </details>
+    <details><summary>Administration</summary>
+      <a href="{% url 'module_list' 'policy' %}" title="Campus policy"><i data-lucide="settings"></i><span>Campus policy</span></a>
+      <a href="{% url 'module_list' 'audit' %}" title="Audit log"><i data-lucide="history"></i><span>Audit log</span></a>
+    </details>
+    {% elif user.role == 'Faculty' %}
+    <a class="nav-root" href="{% url 'home' %}" title="Dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+    <details open><summary>Teaching</summary>
+      <a href="{% url 'mark_attendance' %}" title="Attendance"><i data-lucide="clipboard-check"></i><span>Attendance</span></a>
+      <a href="{% url 'module_list' 'subjects' %}" title="My subjects"><i data-lucide="book-open"></i><span>My subjects</span></a>
+      <a href="{% url 'module_list' 'timetable' %}" title="Timetable"><i data-lucide="calendar-days"></i><span>Timetable</span></a>
+      <a href="{% url 'module_list' 'assignments' %}" title="Assignments"><i data-lucide="notebook"></i><span>Assignments</span></a>
+      <a href="{% url 'module_list' 'submissions' %}" title="Submissions"><i data-lucide="file-check"></i><span>Submissions</span></a>
+      <a href="{% url 'module_list' 'marks' %}" title="Marks"><i data-lucide="award"></i><span>Marks</span></a>
+      <a href="{% url 'module_list' 'materials' %}" title="Study materials"><i data-lucide="folder"></i><span>Study materials</span></a>
+      <a href="{% url 'module_list' 'leave' %}" title="Leave requests"><i data-lucide="calendar-off"></i><span>Leave requests</span></a>
+    </details>
+    {% elif user.role == 'Librarian' %}
+    <a class="nav-root" href="{% url 'home' %}" title="Dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+    <details open><summary>Circulation</summary>
+      <a href="{% url 'module_list' 'books' %}" title="Book catalog"><i data-lucide="book-marked"></i><span>Book catalog</span></a>
+      <a href="{% url 'module_list' 'requests' %}" title="Book requests"><i data-lucide="inbox"></i><span>Book requests</span></a>
+      <a href="{% url 'module_list' 'issues' %}" title="Issued books"><i data-lucide="library"></i><span>Issued books</span></a>
+      <a href="{% url 'module_list' 'returns' %}" title="Returns"><i data-lucide="undo-2"></i><span>Returns</span></a>
+      <a href="{% url 'module_list' 'fees' %}" title="Fines"><i data-lucide="wallet"></i><span>Fines</span></a>
+    </details>
+    {% else %}
+    <a class="nav-root" href="{% url 'home' %}" title="Dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+    <details open><summary>My campus</summary>
+      <a href="{% url 'module_list' 'attendance' %}" title="Attendance"><i data-lucide="clipboard-check"></i><span>Attendance</span></a>
+      <a href="{% url 'module_list' 'marks' %}" title="Results"><i data-lucide="award"></i><span>Results</span></a>
+      <a href="{% url 'module_list' 'timetable' %}" title="Timetable"><i data-lucide="calendar-days"></i><span>Timetable</span></a>
+      <a href="{% url 'module_list' 'assignments' %}" title="Assignments"><i data-lucide="notebook"></i><span>Assignments</span></a>
+      <a href="{% url 'module_list' 'materials' %}" title="Study materials"><i data-lucide="folder"></i><span>Study materials</span></a>
+      <a href="{% url 'module_list' 'fees' %}" title="Fees"><i data-lucide="wallet"></i><span>Fees</span></a>
+      <a href="{% url 'module_list' 'leave' %}" title="Leave"><i data-lucide="calendar-off"></i><span>Leave</span></a>
+      <a href="{% url 'module_list' 'notices' %}" title="Announcements"><i data-lucide="megaphone"></i><span>Announcements</span></a>
+      <a href="{% url 'module_list' 'books' %}" title="Library"><i data-lucide="book-marked"></i><span>Library</span></a>
+    </details>
+    {% endif %}
+  </nav>
+  <div class="sidebar-account">
+    <a href="{% url 'module_list' 'profile' %}" title="Profile">
+      {% if user.photo %}<img src="{{ user.photo.url }}" alt="">
+      {% else %}<b>{{ user.first_name|first|default:user.username|first }}</b>{% endif %}
+      <span><strong>{{ user.get_full_name|default:user.username }}</strong><small>{{ user.role }}</small></span>
+    </a>
+    <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="plain" title="Sign out"><i data-lucide="log-out"></i><span>Sign out</span></button></form>
+  </div>
+</aside>
+<main>
+  <header>
+    <button id="menu" class="plain" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+    <button id="sidebarCollapse" class="plain desktop-collapse" aria-label="Collapse sidebar"><i data-lucide="panel-left-close"></i></button>
+    <div class="breadcrumb"><a href="{% url 'home' %}">Smart Campus</a>{% if page_title %}<i data-lucide="chevron-right"></i><strong>{{ page_title }}</strong>{% endif %}</div>
+    <form class="global-search" action="{% url 'global_search' %}" role="search">
+      <i data-lucide="search"></i>
+      <input name="q" placeholder="Search" aria-label="Global search">
+      <kbd>⌘ K</kbd>
+    </form>
+    <div class="header-actions">
+      <a class="header-icon" href="{% url 'module_list' 'notices' %}" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i></a>
+      <button class="header-icon theme" aria-label="Toggle theme" title="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="avatar-link" href="{% url 'module_list' 'profile' %}" title="Profile">{{ user.first_name|first|default:user.username|first }}</a>
+    </div>
+  </header>
+  <article>
+{% else %}
+<div class="auth">
+  <section class="scene" aria-label="Smart Campus Engineering College">
+    <div class="institution-mark"><b><i data-lucide="graduation-cap"></i></b><span><strong>Smart Campus</strong><small>Engineering College</small></span></div>
+    <div class="copy"><p class="institution-label">Academic administration</p><h1>SMART CAMPUS<br>ENGINEERING COLLEGE</h1><p class="session-label">Academic session 2026–27</p></div>
+  </section>
+  <section class="access"><div class="signin">
+{% endif %}
+{% for msg in messages %}<div class="toast {{ msg.tags }}">{{ msg }}</div>{% endfor %}
+{% block content %}{% endblock %}
+{% if user.is_authenticated %}
+  </article>
+</main>
+<dialog id="modal"></dialog>
+{% else %}
+  </div></section>
+</div>
+{% endif %}
+</body>
+</html>

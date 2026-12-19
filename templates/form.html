@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="panel editor"><h2>{{ title }}</h2><form action="{{ request.path }}" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<div class="tools"><button>Save changes</button><a href="/data/{{ key }}/" class="cancel">Cancel</a></div></form></section>{% endblock %}

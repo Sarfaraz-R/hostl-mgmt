@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><h1>Analytics & Reports</h1><p>Live institutional performance overview</p></div><a class="btn" href="{% url 'module_export' 'students' %}">Export students CSV</a></div>
+<div class="cards">
+  <section class="panel stat"><b><i data-lucide="wallet"></i></b><div>Fee Collection<strong>₹{{ fee_paid }}</strong></div></section>
+  <section class="panel stat"><b><i data-lucide="clock-alert"></i></b><div>Pending Fees<strong>₹{{ fee_pending }}</strong></div></section>
+  <section class="panel stat"><b><i data-lucide="library"></i></b><div>Overdue Books<strong>{{ overdue_books }}</strong></div></section>
+</div>
+<section class="panel table"><h3>Department distribution</h3>
+<table><thead><tr><th>Department</th><th>Students</th></tr></thead><tbody>
+{% for department in departments %}<tr><td>{{ department.name }}</td><td>{{ department.students }}</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

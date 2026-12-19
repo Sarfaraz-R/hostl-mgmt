@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel editor">
+  <h2>Mark attendance</h2>
+  <form method="get" class="tools">
+    <select name="subject" required>
+      <option value="">Select subject</option>
+      {% for item in subjects %}<option value="{{ item.pk }}" {% if subject.pk == item.pk %}selected{% endif %}>{{ item }}</option>{% endfor %}
+    </select>
+    <input type="date" name="date" value="{{ date }}">
+    <button>Load students</button>
+  </form>
+  {% if subject %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="subject" value="{{ subject.pk }}">
+    <input type="hidden" name="date" value="{{ date }}">
+    <div class="tools"><strong>{{ subject }}</strong><span class="grow"></span><label>Session <input name="session" type="number" min="1" value="1"></label></div>
+    {% for student in students %}
+    <div class="line between">
+      <span><strong>{{ student.get_full_name|default:student.username }}</strong><small>{{ student.username }}</small></span>
+      <label><input type="checkbox" name="present-{{ student.pk }}" checked> Present</label>
+    </div>
+    {% empty %}
+    <p>No students are enrolled in this section.</p>
+    {% endfor %}
+    {% if students %}<button>Save attendance</button>{% endif %}
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

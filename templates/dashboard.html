@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><h1>Good to see you, {{ user.first_name|default:user.username }}</h1><p>{{ user.role }} · {{ user.username }}{% if user.department %} · {{ user.department }}{% endif %}</p></div>
+</div>
+<div class="cards">
+{% for label,value,icon,key in stats %}
+  <a class="panel stat" href="{% url 'module_list' key %}">
+    <b><i data-lucide="{{ icon }}"></i></b><div>{{ label }}<strong>{{ value }}</strong></div>
+  </a>
+{% endfor %}
+</div>
+<div class="workspace-grid">
+  <section class="panel">
+    <div class="section-heading"><h2>Workspace</h2></div>
+    <div class="quick-links">
+      {% if user.role == 'Admin' or user.is_superuser %}
+      <a href="{% url 'module_list' 'students' %}"><i data-lucide="graduation-cap"></i>Student directory</a>
+      <a href="{% url 'mark_attendance' %}"><i data-lucide="clipboard-check"></i>Attendance</a>
+      <a href="{% url 'module_list' 'fees' %}"><i data-lucide="wallet"></i>Fee records</a>
+      <a href="{% url 'analytics' %}"><i data-lucide="chart-no-axes-combined"></i>Reports</a>
+      {% elif user.role == 'Faculty' %}
+      <a href="{% url 'mark_attendance' %}"><i data-lucide="clipboard-check"></i>Mark attendance</a>
+      <a href="{% url 'module_list' 'assignments' %}"><i data-lucide="notebook"></i>Assignments</a>
+      <a href="{% url 'module_list' 'marks' %}"><i data-lucide="award"></i>Examination marks</a>
+      <a href="{% url 'module_list' 'materials' %}"><i data-lucide="folder"></i>Study materials</a>
+      {% elif user.role == 'Librarian' %}
+      <a href="{% url 'module_list' 'requests' %}"><i data-lucide="inbox"></i>Pending requests</a>
+      <a href="{% url 'module_list' 'issues' %}"><i data-lucide="library"></i>Issued books</a>
+      <a href="{% url 'module_list' 'books' %}"><i data-lucide="book-marked"></i>Book catalog</a>
+      <a href="{% url 'module_list' 'returns' %}"><i data-lucide="undo-2"></i>Returns</a>
+      {% else %}
+      <a href="{% url 'module_list' 'timetable' %}"><i data-lucide="calendar-days"></i>Timetable</a>
+      <a href="{% url 'module_list' 'marks' %}"><i data-lucide="award"></i>Results</a>
+      <a href="{% url 'module_list' 'fees' %}"><i data-lucide="wallet"></i>Fee account</a>
+      <a href="{% url 'module_list' 'books' %}"><i data-lucide="book-marked"></i>Library</a>
+      {% endif %}
+    </div>
+  </section>
+  {% if user.role == 'Admin' or user.is_superuser %}
+  <section class="panel">
+    <div class="section-heading"><h2>Operational queues</h2></div>
+    <div class="activity-row"><div><strong>Pending library requests</strong><small>{{ pending_requests|length }} awaiting review</small></div><a href="{% url 'module_list' 'requests' %}">Review</a></div>
+    <div class="activity-row"><div><strong>Pending leave applications</strong><small>{{ pending_leaves|length }} awaiting review</small></div><a href="{% url 'module_list' 'leave' %}">Review</a></div>
+    <div class="activity-row"><div><strong>Overdue library loans</strong><small>{{ overdue_issues|length }} currently overdue</small></div><a href="{% url 'module_list' 'issues' %}">View</a></div>
+  </section>
+  {% elif user.role == 'Student' %}
+  <section class="panel">
+    <div class="section-heading"><h2>Today</h2></div>
+    {% for item in schedule %}<div class="activity-row"><div><strong>{{ item.subject }}</strong><small>{{ item.start|time:"g:i A" }} · {{ item.room }}</small></div></div>{% empty %}<div class="activity-row"><div><strong>No classes scheduled</strong><small>{{ user.section|default:"Your timetable" }}</small></div></div>{% endfor %}
+  </section>
+  {% elif user.role == 'Faculty' %}
+  <section class="panel">
+    <div class="section-heading"><h2>Today’s schedule</h2></div>
+    {% for item in schedule %}<div class="activity-row"><div><strong>{{ item.subject }}</strong><small>{{ item.start|time:"g:i A" }} · {{ item.room }}</small></div></div>{% empty %}<div class="activity-row"><div><strong>No classes scheduled</strong><small>Check timetable for changes</small></div></div>{% endfor %}
+  </section>
+  {% endif %}
+  {% if user.role != 'Admin' and not user.is_superuser %}
+  {% endif %}
+</div>
+{% endblock %}

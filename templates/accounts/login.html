@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="symbol"><i data-lucide="landmark"></i></div>
+<h1>Welcome back</h1>
+<p>Sign in to your Smart Campus account</p>
+<form method="post">
+  {% csrf_token %}
+  <label for="username">Email or username</label>
+  <div class="input"><i data-lucide="mail"></i><input id="username" name="username" required placeholder="Enter email or username" autocomplete="username"></div>
+  <label for="password">Password</label>
+  <div class="input"><i data-lucide="lock-keyhole"></i><input id="password" name="password" type="password" required placeholder="Enter password" autocomplete="current-password"><button class="plain" type="button" id="eye" aria-label="Show or hide password"><i data-lucide="eye"></i></button></div>
+  <div class="between"><label><input type="checkbox" name="remember"> Remember me</label><a href="/admin/password_reset/">Forgot password?</a></div>
+  <button class="wide">Sign in <i data-lucide="arrow-right"></i></button>
+</form>
+<footer><i data-lucide="shield-check"></i> Secure campus access</footer>
+{% endblock %}

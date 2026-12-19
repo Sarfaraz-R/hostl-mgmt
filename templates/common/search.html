@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><h1>Search</h1>{% if query %}<p>Results for “{{ query }}”</p>{% else %}<p>Search students, books, and departments</p>{% endif %}</div></div>
+<section class="panel">
+  <form class="global-search-page" action="{% url 'global_search' %}" role="search">
+    <i data-lucide="search"></i>
+    <input name="q" value="{{ query }}" placeholder="Search the campus" autofocus>
+    <button>Search</button>
+  </form>
+  {% if query %}
+  <div class="search-results">
+    {% for kind,title,key in results %}
+    <a href="{% url 'module_list' key %}?q={{ query|urlencode }}"><span>{{ kind }}</span><strong>{{ title }}</strong><i data-lucide="arrow-right"></i></a>
+    {% empty %}
+    <div class="empty-state"><strong>No results</strong><p>Try a name, USN, book title, ISBN, or department code.</p></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

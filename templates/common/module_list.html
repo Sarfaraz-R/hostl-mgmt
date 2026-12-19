@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><h1>{{ title }}</h1><p>{{ rows|length }} records in this view</p></div>
+</div>
+<div class="tools">
+  {% if key == 'profile' %}
+  {% elif key == 'books' and user.role == 'Student' %}
+  {% elif user.role != 'Student' %}
+  <a class="btn" href="{% url 'module_add' key %}"><i data-lucide="plus"></i>Add new</a>
+  {% endif %}
+</div>
+<section class="panel table">
+  <form class="tools filters" method="get">
+    <input name="q" value="{{ search }}" placeholder="Search {{ title|lower }}…" type="search">
+    <select name="per_page" aria-label="Rows per page">
+      <option value="25" {% if per_page == '25' %}selected{% endif %}>25 rows</option>
+      <option value="50" {% if per_page == '50' %}selected{% endif %}>50 rows</option>
+      <option value="100" {% if per_page == '100' %}selected{% endif %}>100 rows</option>
+    </select>
+    <button>Search</button>
+    <a href="?">Reset</a>
+    <span class="grow"></span>
+    <a href="{% url 'module_export' key %}">Export CSV</a>
+  </form>
+  <div class="scroll">
+    <table>
+      <thead><tr>{% for field in fields %}<th><a href="?q={{ search|urlencode }}&per_page={{ per_page }}&sort={% if sort == field %}-{{ field }}{% else %}{{ field }}{% endif %}">{{ field|title }}</a></th>{% endfor %}<th>Actions</th></tr></thead>
+      <tbody>
+      {% for obj,values in rows %}
+        <tr>
+          {% for value in values %}<td>{{ value|default_if_none:"—" }}</td>{% endfor %}
+          <td>
+            {% if key == 'books' and user.role == 'Student' %}
+              <form action="{% url 'request_book' obj.pk %}" method="post">{% csrf_token %}<button class="secondary">Request</button></form>
+            {% elif key == 'requests' and user.role == 'Librarian' or key == 'requests' and user.role == 'Admin' %}
+              <form action="{% url 'circulate' obj.pk 'approve' %}" method="post">{% csrf_token %}<button class="secondary">Approve</button></form>
+              <form action="{% url 'circulate' obj.pk 'reject' %}" method="post">{% csrf_token %}<button class="link">Reject</button></form>
+            {% elif key == 'issues' and user.role == 'Librarian' or key == 'issues' and user.role == 'Admin' %}
+              {% if obj.status != 'Returned' %}<form action="{% url 'circulate' obj.pk 'return' %}" method="post">{% csrf_token %}<button class="secondary">Return</button></form>{% endif %}
+            {% endif %}
+            {% if key != 'profile' and user.role == 'Admin' or user.is_superuser %}
+              <a class="edit" href="{% url 'module_edit' key obj.pk %}">Edit</a>
+              <a class="link" href="{% url 'module_delete' key obj.pk %}">Delete</a>
+            {% endif %}
+            {% if key == 'books' and user.role == 'Librarian' or key == 'books' and user.role == 'Admin' %}
+              <a href="{% url 'book_qr' obj.pk %}" target="_blank">QR</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="20">No matching records.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination">
+    <span>{{ paginated.paginator.count }} records</span>
+    <span class="grow"></span>
+    {% if paginated.has_previous %}<a class="secondary" href="?q={{ search|urlencode }}&per_page={{ per_page }}&sort={{ sort|urlencode }}&page={{ paginated.previous_page_number }}">Previous</a>{% endif %}
+    <span>Page {{ paginated.number }} of {{ paginated.paginator.num_pages }}</span>
+    {% if paginated.has_next %}<a class="secondary" href="?q={{ search|urlencode }}&per_page={{ per_page }}&sort={{ sort|urlencode }}&page={{ paginated.next_page_number }}">Next</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel editor">
+  <div class="section-heading"><h2>{% if object %}Edit{% else %}Add{% endif %} {{ page.title }}</h2></div>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="tools">
+      <button>Save changes</button>
+      <a class="cancel" href="{% url 'module_list' key %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

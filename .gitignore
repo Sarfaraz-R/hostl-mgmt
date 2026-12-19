@@ -1,0 +1,8 @@
+.venv/
+.env
+*.sqlite3*
+__pycache__/
+media/
+collected/
+.DS_Store
+DEMO.local.md

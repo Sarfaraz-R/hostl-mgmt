@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel editor">
+  <h2>Delete {{ page.title }}</h2>
+  <p>Are you sure you want to delete <strong>{{ object }}</strong>? This action cannot be undone.</p>
+  <form method="post">{% csrf_token %}<div class="tools"><button>Delete permanently</button><a class="cancel" href="{% url 'module_list' key %}">Cancel</a></div></form>
+</section>
+{% endblock %}

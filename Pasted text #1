@@ -1,0 +1,800 @@
+# PROJECT: SMART CAMPUS – COMPLETE CAMPUS MANAGEMENT SYSTEM
+Act as a senior full-stack software architect, UI/UX designer, database engineer and professional web developer.
+
+Your task is to DESIGN, DEVELOP, TEST and COMPLETE a fully functional, modern, production-quality Campus Management System (College ERP) with an integrated Library Management System.
+
+Do not create just a UI prototype or static frontend. Build a complete working application with frontend, backend, database, authentication, role-based permissions and functional modules.
+
+Do not stop after creating the homepage. Complete the entire project.
+
+==================================================
+
+1. PROJECT OVERVIEW
+==================================================
+Project Name: SMART CAMPUS
+
+Project Type: Full-Stack College Campus Management ERP
+
+Objective:
+
+Develop a centralized web application that allows a college to manage students, faculty, academics, attendance, examinations, fees, library operations, announcements and administrative activities.
+
+The application must support four primary user roles:
+
+1. Super Admin / College Administrator
+2. Faculty
+3. Students
+4. Librarian
+Each role must have a separate dashboard and appropriate permissions.
+
+Use the following technologies:
+
+Frontend:
+
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5 or modern custom CSS
+- Responsive layouts
+- Chart.js for charts
+Backend:
+
+- Python
+- Django
+- Django REST Framework where appropriate
+Database:
+
+- PostgreSQL for production
+- SQLite for convenient local development if PostgreSQL is unavailable
+Other:
+
+- Django Authentication
+- Role-Based Access Control
+- Python QR Code library
+- Pillow for image uploads
+- Django email integration
+- PDF generation for reports and receipts
+Use a clean, modular project architecture.
+
+Create reusable components and maintain proper separation between frontend, backend, database models and business logic.
+
+The entire website must look like a premium commercial college ERP platform.
+
+Design inspiration:
+
+- Modern university management portals
+- Professional SaaS dashboards
+- Contemporary administrative platforms
+Design requirements:
+
+- Modern sidebar navigation.
+- Professional top navigation bar.
+- Dashboard cards.
+- Beautiful data tables.
+- Interactive graphs.
+- Search functionality.
+- Filters and sorting.
+- Modal forms.
+- Toast notifications.
+- Loading indicators.
+- Confirmation dialogs.
+- Responsive mobile and tablet layouts.
+- Consistent typography.
+- Professional spacing.
+- Light and dark mode.
+Color palette:
+
+- Primary: Deep Navy Blue
+- Secondary: Royal Blue
+- Accent: Teal
+- Background: Very Light Grey
+- Cards: White
+- Text: Dark Navy
+- Success: Green
+- Warning: Orange
+- Error: Red
+Avoid outdated designs, excessive gradients, unnecessary animations and clutter.
+
+Create a professional login page with:
+
+- Smart Campus branding.
+- Email or username.
+- Password.
+- Show/hide password.
+- Remember me.
+- Forgot password.
+- Login button.
+Create a complete administrator dashboard.
+
+Dashboard statistics:
+
+- Total Students
+- Total Faculty
+- Total Departments
+- Total Courses
+- Total Books
+- Books Currently Issued
+- Books Overdue
+- Total Fee Collection
+- Pending Fees
+- Average Attendance
+Dashboard visualizations:
+
+- Student enrollment statistics.
+- Department-wise student distribution.
+- Monthly fee collection.
+- Attendance overview.
+- Library usage statistics.
+Admin functionality:
+
+A. Student Management
+
+- Add students.
+- Edit student details.
+- Delete or deactivate students.
+- View student profiles.
+- Assign USN.
+- Assign department.
+- Assign semester.
+- Assign section.
+- Upload student photographs.
+- Import students using CSV.
+- Export student records.
+B. Faculty Management
+
+- Add faculty.
+- Edit faculty.
+- Assign faculty IDs.
+- Assign departments.
+- Assign subjects.
+- Manage faculty profiles.
+- Activate or deactivate accounts.
+C. Department Management
+
+- Create departments.
+- Edit departments.
+- Delete departments when safe.
+- Assign department heads.
+- View department statistics.
+D. Course and Subject Management
+
+- Create courses.
+- Add subjects.
+- Assign subjects to semesters.
+- Assign faculty to subjects.
+- Manage academic years.
+E. Timetable Management
+
+- Create class timetables.
+- Assign faculty.
+- Assign classrooms.
+- Assign subjects.
+- Display student timetables.
+- Display faculty timetables.
+Every student must have a personalized dashboard.
+
+Student dashboard:
+
+- Welcome message.
+- Student photograph.
+- Student name.
+- USN.
+- Department.
+- Semester.
+- Section.
+- Attendance percentage.
+- Latest examination results.
+- Pending fees.
+- Currently borrowed library books.
+- Upcoming events.
+- Latest announcements.
+Student features:
+
+1. View and edit permitted profile information.
+2. View attendance subject-wise.
+3. View examination marks.
+4. View semester results.
+5. View class timetable.
+6. View assignments.
+7. Download study materials.
+8. Submit assignments.
+9. View fee details.
+10. Download fee receipts.
+11. Apply for leave.
+12. Track leave approval status.
+13. View college announcements.
+14. Access the library portal.
+15. View library borrowing history.
+16. Receive notifications.
+Students must never be able to modify their official attendance, examination marks or financial records.
+
+Create a dedicated faculty dashboard.
+
+Dashboard:
+
+- Faculty name.
+- Faculty ID.
+- Department.
+- Assigned subjects.
+- Today's classes.
+- Total assigned students.
+- Pending assignments.
+- Leave requests.
+Faculty functionality:
+
+A. Attendance Management
+
+- Select department.
+- Select semester.
+- Select section.
+- Select subject.
+- Select date.
+- Display enrolled students.
+- Mark Present or Absent.
+- Edit attendance with proper authorization.
+- Submit attendance.
+- View attendance history.
+- Generate attendance reports.
+Prevent duplicate attendance entries for the same student, subject and class session.
+
+B. Examination Management
+
+- Enter internal marks.
+- Update marks with authorization.
+- View student performance.
+- Generate subject-wise reports.
+- Publish results only with appropriate permission.
+C. Assignment Management
+
+- Create assignments.
+- Set submission deadlines.
+- Upload assignment files.
+- View student submissions.
+- Download submissions.
+- Add marks and feedback.
+D. Study Materials
+
+- Upload PDFs.
+- Upload documents.
+- Upload presentations.
+- Organize materials subject-wise.
+This is one of the most important modules.
+
+Build a complete library management system with a dedicated librarian dashboard and student library portal.
+
+A. LIBRARIAN DASHBOARD
+
+Display:
+
+- Total Books.
+- Total Book Copies.
+- Available Books.
+- Issued Books.
+- Overdue Books.
+- Total Registered Library Members.
+- Pending Book Requests.
+- Fine Collection.
+B. BOOK MANAGEMENT
+
+Allow librarians to:
+
+- Add new books.
+- Edit book details.
+- Delete books when safe.
+- Upload book cover images.
+- Add ISBN.
+- Add unique Book ID.
+- Add title.
+- Add author.
+- Add publisher.
+- Add publication year.
+- Add category.
+- Add edition.
+- Add shelf location.
+- Add total copies.
+- Track available copies.
+Book categories:
+
+- Computer Science
+- Artificial Intelligence
+- Machine Learning
+- Mathematics
+- Physics
+- Chemistry
+- Electronics
+- Engineering
+- Literature
+- General Knowledge
+- Reference Books
+C. BOOK SEARCH
+
+Implement advanced book searching.
+
+Students should be able to search using:
+
+- Book title.
+- Author.
+- ISBN.
+- Book ID.
+- Category.
+Display:
+
+- Book cover.
+- Title.
+- Author.
+- Category.
+- Availability.
+- Number of available copies.
+- Shelf location.
+Add category filters and sorting.
+
+D. BOOK ISSUE MANAGEMENT
+
+Implement the complete book issuance workflow.
+
+1. Student searches for a book.
+2. Student submits a book request.
+3. Librarian sees the request.
+4. Librarian approves or rejects the request.
+5. On approval, create an issue transaction.
+6. Automatically reduce available copies.
+7. Calculate the due date.
+8. Show the issued book in the student's dashboard.
+E. BOOK RETURN MANAGEMENT
+
+- Search issued books.
+- Identify the student.
+- Verify the book.
+- Record the return date.
+- Calculate overdue days.
+- Calculate fines automatically.
+- Update available copies.
+- Store complete transaction history.
+F. LIBRARY FINE MANAGEMENT
+
+Create configurable fine settings.
+
+Default fine:
+₹2 per overdue day.
+
+Allow librarians to:
+
+- View unpaid fines.
+- View paid fines.
+- Record payments.
+- Generate receipts.
+- View fine history.
+Do not allow the same issue transaction to be returned or charged twice.
+
+G. QR CODE INTEGRATION
+
+Implement QR code functionality.
+
+- Generate a unique QR code for each book.
+- Display QR codes in book details.
+- Allow librarians to scan book QR codes.
+- Identify books using QR codes.
+- Support QR-based issue and return workflows.
+H. STUDENT LIBRARY PORTAL
+
+Students can:
+
+- Search books.
+- Check availability.
+- Request books.
+- Cancel pending requests.
+- View issued books.
+- View due dates.
+- View overdue books.
+- View fines.
+- View borrowing history.
+I. LIBRARY REPORTS
+
+Generate:
+
+- Daily issue reports.
+- Monthly issue reports.
+- Overdue reports.
+- Fine collection reports.
+- Most borrowed books.
+- Book inventory reports.
+Allow PDF and CSV exports.
+
+Implement centralized attendance management.
+
+Features:
+
+- Daily attendance.
+- Subject-wise attendance.
+- Semester-wise attendance.
+- Faculty attendance entry.
+- Attendance history.
+- Monthly reports.
+- Attendance percentage calculation.
+- Attendance shortage identification.
+Display attendance using progress bars.
+
+Set a configurable minimum attendance requirement.
+
+Default minimum attendance: 75%.
+
+Automatically identify students below the required percentage.
+
+Create a complete examination module.
+
+Features:
+
+- Create examinations.
+- Add examination schedules.
+- Assign subjects.
+- Enter internal assessment marks.
+- Enter examination marks.
+- Calculate totals.
+- Calculate percentages.
+- Generate grades.
+- Generate result reports.
+- Display student results.
+- Export marksheets as PDF.
+Use configurable grading rules.
+
+Prevent unauthorized modification of published results.
+
+Create a complete fee management module.
+
+Features:
+
+- Student fee records.
+- Semester-wise fees.
+- Tuition fees.
+- Examination fees.
+- Library fines.
+- Other charges.
+- Paid amount.
+- Pending amount.
+- Payment history.
+- Payment receipts.
+- Due-date tracking.
+- Fee reports.
+Create payment statuses:
+
+- Paid
+- Partially Paid
+- Pending
+- Overdue
+Allow administrators to record payments.
+
+If integrating an actual payment gateway, use a properly configured provider and never simulate a successful real payment.
+
+Create a centralized notification system.
+
+Admin can publish:
+
+- College announcements.
+- Holiday notices.
+- Examination notifications.
+- Event announcements.
+- Important circulars.
+Faculty can publish permitted department or class announcements.
+
+Students should receive notifications on their dashboards.
+
+Implement:
+
+- In-app notifications.
+- Read/unread status.
+- Notification history.
+- Optional email notifications.
+Students can submit leave applications.
+
+Required fields:
+
+- Leave type.
+- Start date.
+- End date.
+- Reason.
+- Supporting document, if required.
+Faculty or authorized administrators can:
+
+- View requests.
+- Approve requests.
+- Reject requests.
+- Add remarks.
+- View leave history.
+Students can track application status.
+
+Create a calendar module.
+
+Features:
+
+- Academic calendar.
+- Holidays.
+- Examination dates.
+- College events.
+- Workshops.
+- Seminars.
+- Assignment deadlines.
+Display upcoming events on dashboards.
+
+Admin should have a dedicated analytics page.
+
+Generate reports for:
+
+- Student enrollment.
+- Faculty distribution.
+- Department statistics.
+- Attendance.
+- Examination performance.
+- Fee collection.
+- Library transactions.
+- Overdue books.
+- Fine collection.
+Support CSV and PDF exports.
+
+Create a properly normalized relational database.
+
+Include models/tables for:
+
+- Users
+- Roles
+- Students
+- Faculty
+- Departments
+- Courses
+- Subjects
+- AcademicYears
+- Semesters
+- Sections
+- Classrooms
+- Timetables
+- Attendance
+- Examinations
+- Marks
+- Assignments
+- Submissions
+- StudyMaterials
+- Books
+- BookCategories
+- BookCopies
+- BookRequests
+- BookIssues
+- BookReturns
+- LibraryFines
+- FeeRecords
+- Payments
+- Notifications
+- Announcements
+- LeaveApplications
+- Events
+- AuditLogs
+Establish proper foreign keys and database constraints.
+
+Use database transactions for critical operations such as issuing and returning books, recording payments and updating attendance.
+
+Security is mandatory.
+
+Implement:
+
+- Secure authentication.
+- Password hashing.
+- Role-based permissions.
+- CSRF protection.
+- Form validation.
+- Server-side authorization.
+- Secure file uploads.
+- SQL injection protection.
+- Session management.
+- Login/logout functionality.
+- Audit logs for important administrative operations.
+Students must not access administrator or librarian pages.
+
+Faculty must only access their authorized classes and subjects.
+
+Librarians must have access to library operations but not unrestricted financial or examination administration.
+
+Never expose passwords, secret keys or credentials in source code.
+
+Use environment variables for sensitive configurations.
+
+Create realistic sample data so that the entire application can be tested immediately.
+
+Use a fictional college named:
+
+SMART CAMPUS ENGINEERING COLLEGE
+
+Create sample departments:
+
+- Computer Science and Engineering
+- Artificial Intelligence and Machine Learning
+- Information Science
+- Electronics and Communication
+- Mechanical Engineering
+- Civil Engineering
+Create sample:
+
+- Students.
+- Faculty.
+- Subjects.
+- Books.
+- Library transactions.
+- Attendance records.
+- Examination results.
+- Fee records.
+- Announcements.
+Create development-only demo accounts for:
+
+Admin:
+[admin@smartcampus.local](mailto:admin@smartcampus.local)
+
+Faculty:
+[faculty@smartcampus.local](mailto:faculty@smartcampus.local)
+
+Student:
+[student@smartcampus.local](mailto:student@smartcampus.local)
+
+Librarian:
+[librarian@smartcampus.local](mailto:librarian@smartcampus.local)
+
+Document the demo passwords in the README.
+
+Do not use hardcoded demo credentials in production.
+
+Organize the application into separate Django applications.
+
+Suggested structure:
+
+smart_campus/
+manage.py
+
+```
+config/
+    settings.py
+    urls.py
+    wsgi.py
+    asgi.py
+
+accounts/
+students/
+faculty/
+academics/
+attendance/
+examinations/
+assignments/
+library/
+fees/
+notifications/
+announcements/
+leave_management/
+events/
+reports/
+
+templates/
+    base.html
+    accounts/
+    admin/
+    student/
+    faculty/
+    librarian/
+    library/
+
+static/
+    css/
+    js/
+    images/
+
+media/
+
+requirements.txt
+.env.example
+README.md
+```
+You may improve this architecture when necessary.
+
+IMPORTANT:
+
+Every button must perform its intended action.
+
+Every form must validate and save data.
+
+Every dashboard statistic must come from actual database records.
+
+Every table must display real database information.
+
+Every search bar must work.
+
+Every filter must work.
+
+Every navigation link must open the correct page.
+
+All CRUD operations must work.
+
+All role permissions must be enforced on the backend, not only hidden in the frontend.
+
+Do not use fake statistics after the database has been initialized.
+
+Do not leave placeholder pages.
+
+Do not create buttons that do nothing.
+
+Do not hardcode dynamic information.
+
+Handle errors properly and show meaningful messages.
+
+Make the application usable even with a small amount of sample data.
+
+Create and execute tests for:
+
+- User registration.
+- Login and logout.
+- Role-based access.
+- Student creation.
+- Faculty creation.
+- Attendance marking.
+- Marks entry.
+- Book creation.
+- Book search.
+- Book requests.
+- Book issuing.
+- Book returning.
+- Fine calculation.
+- Fee recording.
+- Report generation.
+Fix errors before declaring the application complete.
+
+Create a detailed README.md containing:
+
+1. Project overview.
+2. Features.
+3. Technology stack.
+4. Project structure.
+5. Installation instructions.
+6. Database configuration.
+7. Environment variable configuration.
+8. Migration instructions.
+9. Demo account credentials.
+10. How to run the application.
+11. Testing instructions.
+12. Deployment instructions.
+Provide a requirements.txt file.
+
+Make sure the application can be started using:
+
+python manage.py migrate
+
+python manage.py runserver
+
+Work autonomously and complete the application.
+
+Follow this order:
+
+1. Inspect the current workspace.
+2. Create the project structure.
+3. Configure Django.
+4. Create database models.
+5. Implement authentication and permissions.
+6. Build the shared UI.
+7. Implement the administrator portal.
+8. Implement the student portal.
+9. Implement the faculty portal.
+10. Implement the librarian portal.
+11. Complete library management.
+12. Implement all remaining modules.
+13. Add realistic sample data.
+14. Test all major workflows.
+15. Fix bugs.
+16. Verify the application starts successfully.
+17. Update README documentation.
+If the workspace already contains project files, inspect them before making changes. Do not unnecessarily overwrite existing work.
+
+Do not stop at planning or generating code snippets.
+
+Actually create all required files and implement the working application in the workspace.
+
+If a feature requires external credentials or services, implement the integration structure, provide an environment-variable configuration and clearly document what remains to be configured.
+
+Prioritize functionality, security, database consistency and professional UI.
+
+FINAL GOAL:
+
+Deliver a complete, integrated, professional Campus Management System with a fully functional Library Management System that can be demonstrated to college faculty and potentially developed further for real-world college deployment.
+
+The final result must feel like a real commercial college ERP product, not a basic student mini-project.
